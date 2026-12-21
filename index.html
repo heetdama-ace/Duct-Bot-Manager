@@ -1,23 +1,113 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DuctBot | Control System</title>
+
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
-    <title>DuctBot Dashboard</title>
 </head>
 
 <body>
 
-    <h1>DuctBot Control Panel</h1>
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="brand">
+            <h1>DUCTBOT</h1>
+            <p>ROBOTICS CONTROL SYSTEM</p>
+        </div>
 
-    <p>Welcome to DuctBot monitoring system.</p>
+        <div class="connection">
+            <span class="status-dot"></span>
+            <span>OFFLINE</span>
+        </div>
+    </header>
 
-    <h2>Robot Status</h2>
-    <p>Currently: Offline</p>
 
-    <button>Start Robot</button>
-    <button>Stop Robot</button>
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard">
+
+        <!-- ROBOT INFORMATION -->
+        <section class="robot-info">
+            <h2>Robot Overview</h2>
+            <p>Locomotion & Obstacle Detection System</p>
+        </section>
+
+
+        <!-- CAMERA SECTION -->
+        <section class="camera-panel">
+            <div class="section-heading">
+                <h2>Live Camera</h2>
+                <span>CAM 01</span>
+            </div>
+
+            <div class="camera-screen">
+                <p>CAMERA FEED UNAVAILABLE</p>
+                <span>Waiting for connection...</span>
+            </div>
+        </section>
+
+
+        <!-- SENSOR SECTION -->
+        <section class="sensor-panel">
+            <h2>Sensor Monitoring</h2>
+
+            <div class="sensor-grid">
+                <div class="sensor-card">
+                    <h3>Distance</h3>
+                    <p>-- cm</p>
+                </div>
+
+                <div class="sensor-card">
+                    <h3>Obstacle Status</h3>
+                    <p>Unknown</p>
+                </div>
+
+                <div class="sensor-card">
+                    <h3>Robot Speed</h3>
+                    <p>0%</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MOBILE CONTROL SECTION -->
+        <section class="control-panel">
+            <h2>Robot Controls</h2>
+
+            <div class="direction-controls">
+                <button id="forward">▲</button>
+
+                <div class="middle-controls">
+                    <button id="left">◀</button>
+                    <button id="stop">■</button>
+                    <button id="right">▶</button>
+                </div>
+
+                <button id="backward">▼</button>
+            </div>
+
+            <div class="speed-control">
+                <label for="speed">Motor Speed</label>
+                <input type="range" id="speed"
+                       min="0" max="100" value="50">
+                <span id="speed-value">50%</span>
+            </div>
+
+            <button id="emergency-stop">
+                EMERGENCY STOP
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        DUCTBOT PROJECT | DEVELOPMENT INTERFACE
+    </footer>
 
 </body>
 </html>
