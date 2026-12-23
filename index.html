@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>DuctBot | Control System</title>
+    <title>DUCTBOT | Robotics Control System</title>
 
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -14,100 +15,238 @@
 
 <body>
 
-    <!-- HEADER -->
-    <header class="topbar">
-        <div class="brand">
-            <h1>DUCTBOT</h1>
-            <p>ROBOTICS CONTROL SYSTEM</p>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <h2>D</h2>
         </div>
 
-        <div class="connection">
-            <span class="status-dot"></span>
-            <span>OFFLINE</span>
+        <nav class="navigation">
+
+            <a href="#overview" class="nav-item active" title="Overview">
+                <span>⌂</span>
+            </a>
+
+            <a href="#camera" class="nav-item" title="Camera">
+                <span>◎</span>
+            </a>
+
+            <a href="#sensors" class="nav-item" title="Sensors">
+                <span>◉</span>
+            </a>
+
+            <a href="#controls" class="nav-item" title="Controls">
+                <span>⌘</span>
+            </a>
+
+            <a href="#activity" class="nav-item" title="Activity">
+                <span>▤</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span>⚙</span>
         </div>
-    </header>
+
+    </aside>
 
 
-    <!-- MAIN DASHBOARD -->
-    <main class="dashboard">
+    <!-- MAIN AREA -->
+    <div class="main-area">
 
-        <!-- ROBOT INFORMATION -->
-        <section class="robot-info">
-            <h2>Robot Overview</h2>
-            <p>Locomotion & Obstacle Detection System</p>
-        </section>
+        <!-- HEADER -->
+        <header class="topbar">
 
-
-        <!-- CAMERA SECTION -->
-        <section class="camera-panel">
-            <div class="section-heading">
-                <h2>Live Camera</h2>
-                <span>CAM 01</span>
+            <div class="brand">
+                <h1>DUCTBOT</h1>
+                <p>ROBOTICS CONTROL SYSTEM</p>
             </div>
 
-            <div class="camera-screen">
-                <p>CAMERA FEED UNAVAILABLE</p>
-                <span>Waiting for connection...</span>
+            <div class="robot-details">
+                <h3>Locomotion & Obstacle Detection</h3>
+                <p>Robot ID: DB-001</p>
             </div>
-        </section>
+
+            <div class="connection">
+                <span class="status-dot"></span>
+                <span>OFFLINE</span>
+            </div>
+
+        </header>
 
 
-        <!-- SENSOR SECTION -->
-        <section class="sensor-panel">
-            <h2>Sensor Monitoring</h2>
+        <!-- DASHBOARD -->
+        <main class="dashboard">
 
-            <div class="sensor-grid">
-                <div class="sensor-card">
-                    <h3>Distance</h3>
-                    <p>-- cm</p>
+            <!-- ROBOT OVERVIEW -->
+            <section class="robot-info" id="overview">
+
+                <div class="section-heading">
+                    <h2>Robot Overview</h2>
+                    <span>SYSTEM STATUS</span>
                 </div>
 
-                <div class="sensor-card">
-                    <h3>Obstacle Status</h3>
-                    <p>Unknown</p>
+                <div class="overview-details">
+
+                    <div>
+                        <h3>DUCTBOT</h3>
+                        <p>Robot Name</p>
+                    </div>
+
+                    <div>
+                        <h3>DB-001</h3>
+                        <p>Robot Identification</p>
+                    </div>
+
+                    <div>
+                        <h3>Manual</h3>
+                        <p>Operating Mode</p>
+                    </div>
+
                 </div>
 
-                <div class="sensor-card">
-                    <h3>Robot Speed</h3>
-                    <p>0%</p>
-                </div>
-            </div>
-        </section>
+            </section>
 
 
-        <!-- MOBILE CONTROL SECTION -->
-        <section class="control-panel">
-            <h2>Robot Controls</h2>
+            
+<!-- CAMERA PANEL -->
+<section class="camera-panel" id="camera">
 
-            <div class="direction-controls">
-                <button id="forward">▲</button>
+    <div class="section-heading">
+        <h2>Live Camera</h2>
 
-                <div class="middle-controls">
-                    <button id="left">◀</button>
-                    <button id="stop">■</button>
-                    <button id="right">▶</button>
-                </div>
+        <div class="camera-actions">
+            <span>CAM 01</span>
 
-                <button id="backward">▼</button>
-            </div>
-
-            <div class="speed-control">
-                <label for="speed">Motor Speed</label>
-                <input type="range" id="speed"
-                       min="0" max="100" value="50">
-                <span id="speed-value">50%</span>
-            </div>
-
-            <button id="emergency-stop">
-                EMERGENCY STOP
+            <button type="button" id="pip-btn" title="Picture in Picture">
+                PiP
             </button>
-        </section>
 
-    </main>
+            <button type="button" id="fullscreen-btn" title="Fullscreen">
+                ⛶
+            </button>
+        </div>
+    </div>
 
-    <footer>
-        DUCTBOT PROJECT | DEVELOPMENT INTERFACE
-    </footer>
+    <div class="camera-screen" id="camera-screen">
+
+        <!-- Actual camera video will be connected here -->
+        <video id="camera-feed" autoplay muted playsinline></video>
+
+        <!-- Placeholder shown until camera is connected -->
+        <div class="camera-placeholder" id="camera-placeholder">
+            <p>CAMERA FEED UNAVAILABLE</p>
+            <span>Waiting for connection...</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+            <!-- SENSOR PANEL -->
+            <section class="sensor-panel" id="sensors">
+
+                <div class="section-heading">
+                    <h2>Sensor Monitoring</h2>
+                    <span>LIVE DATA</span>
+                </div>
+
+                <div class="sensor-grid">
+
+                    <article class="sensor-card">
+                        <h3>Distance</h3>
+                        <p id="distance-value">-- cm</p>
+                    </article>
+
+                    <article class="sensor-card">
+                        <h3>Obstacle Status</h3>
+                        <p id="obstacle-value">Unknown</p>
+                    </article>
+
+                    <article class="sensor-card">
+                        <h3>Robot Speed</h3>
+                        <p id="robot-speed-value">0%</p>
+                    </article>
+
+                    <article class="sensor-card">
+                        <h3>Temperature</h3>
+                        <p>-- °C</p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONTROL PANEL -->
+            <section class="control-panel" id="controls">
+
+                <div class="section-heading">
+                    <h2>Robot Controls</h2>
+                    <span>MANUAL MODE</span>
+                </div>
+
+                <div class="direction-controls">
+
+                    <button id="forward">▲</button>
+
+                    <div class="middle-controls">
+                        <button id="left">◀</button>
+                        <button id="stop">■</button>
+                        <button id="right">▶</button>
+                    </div>
+
+                    <button id="backward">▼</button>
+
+                </div>
+
+                <div class="speed-control">
+
+                    <label for="speed">Motor Speed</label>
+
+                    <input type="range"
+                           id="speed"
+                           min="0"
+                           max="100"
+                           value="50">
+
+                    <span id="speed-value">50%</span>
+
+                </div>
+
+                <button id="emergency-stop">
+                    EMERGENCY STOP
+                </button>
+
+            </section>
+
+
+            <!-- ACTIVITY PANEL -->
+            <section class="activity-panel" id="activity">
+
+                <div class="section-heading">
+                    <h2>System Activity</h2>
+                    <span>MONITORING</span>
+                </div>
+
+                <div class="activity-content">
+                    <p>System waiting for initialization...</p>
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer>
+            DUCTBOT PROJECT | DEVELOPMENT INTERFACE
+        </footer>
+
+    </div>
 
 </body>
 </html>

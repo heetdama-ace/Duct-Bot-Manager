@@ -201,3 +201,83 @@ document.addEventListener("visibilitychange", function() {
 
 
 console.log("DuctBot Control System Loaded");
+
+// SENSOR SIMULATION
+
+const distanceDisplay = document.getElementById("distance-value");
+const obstacleDisplay = document.getElementById("obstacle-value");
+const robotSpeedDisplay = document.getElementById("robot-speed-value");
+
+// Generate simulated sensor readings every second
+
+function updateSensors() {
+
+    // Random distance between 5 cm and 100 cm
+    const distance = Math.floor(Math.random() * 96) + 5;
+
+    // Update distance
+    distanceDisplay.textContent = distance + " cm";
+
+    // Detect obstacle based on distance
+    if (distance <= 20) {
+        obstacleDisplay.textContent = "Obstacle Detected";
+    } 
+    else {
+        obstacleDisplay.textContent = "Clear";
+    }
+}
+
+// Run simulation every 1 second
+setInterval(updateSensors, 1000);
+
+// Update robot speed display
+speedSlider.addEventListener("input", function() {
+    robotSpeedDisplay.textContent = speedSlider.value + "%";
+});
+
+// CAMERA FEATURES
+
+const cameraPanel = document.getElementById("camera");
+const cameraScreen = document.getElementById("camera-screen");
+const cameraFeed = document.getElementById("camera-feed");
+
+const pipBtn = document.getElementById("pip-btn");
+const fullscreenBtn = document.getElementById("fullscreen-btn");
+
+// FULLSCREEN
+fullscreenBtn.addEventListener("click", async function () {
+
+    try {
+        if (!document.fullscreenElement) {
+            await cameraPanel.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+    } catch (error) {
+        console.error("Fullscreen error:", error);
+    }
+
+});
+
+// PICTURE IN PICTURE
+pipBtn.addEventListener("click", async function () {
+
+    try {
+        if (!document.pictureInPictureEnabled) {
+            alert("Picture-in-Picture is not supported by this browser.");
+            return;
+        }
+
+        if (document.pictureInPictureElement) {
+            await document.exitPictureInPicture();
+        } else if (cameraFeed.readyState >= 2 && !cameraFeed.paused) {
+            await cameraFeed.requestPictureInPicture();
+        } else {
+            alert("Camera feed is not available yet.");
+        }
+
+    } catch (error) {
+        console.error("PiP error:", error);
+    }
+
+});
