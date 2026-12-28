@@ -112,7 +112,6 @@
 
             
 <!-- CAMERA PANEL -->
-<!-- CAMERA PANEL -->
 <section class="camera-panel" id="camera">
 
     <div class="section-heading">
@@ -179,8 +178,6 @@
 
 </section>
 
-</section>
-
 
             <!-- SENSOR PANEL -->
             <section class="sensor-panel" id="sensors">
@@ -212,72 +209,170 @@
             </section>
 
 
-            <!-- CONTROL PANEL -->
-            <section class="control-panel" id="controls">
+<!-- CONTROL PANEL -->
+<section class="control-panel" id="controls">
 
-                <div class="section-heading">
-                    <h2>Robot Controls</h2>
-                    <span>MANUAL MODE</span>
-                </div>
+    <div class="section-heading">
+        <h2>Robot Controls</h2>
+        <span>MANUAL MODE</span>
+    </div>
 
-                <div class="direction-controls">
+    <!-- PC OPERATING MODES -->
+    <div class="operating-modes">
 
-                    <button id="forward">▲</button>
+        <button type="button" class="mode-btn active" data-mode="pc">
+            PC CONTROL
+        </button>
 
-                    <div class="middle-controls">
-                        <button id="left">◀</button>
-                        <button id="stop">■</button>
-                        <button id="right">▶</button>
-                    </div>
-
-                    <button id="backward">▼</button>
-
-                </div>
-
-                <div class="speed-control">
-
-                    <label for="speed">Motor Speed</label>
-
-                    <input type="range"
-                           id="speed"
-                           min="0"
-                           max="100"
-                           value="50">
-
-                    <span id="speed-value">50%</span>
-
-                </div>
-
-                <button id="emergency-stop">
-                    EMERGENCY STOP
-                </button>
-
-            </section>
-
-
-            <!-- ACTIVITY PANEL -->
-            <section class="activity-panel" id="activity">
-
-                <div class="section-heading">
-                    <h2>System Activity</h2>
-                    <span>MONITORING</span>
-                </div>
-
-                <div class="activity-content">
-                    <p>System waiting for initialization...</p>
-                </div>
-
-            </section>
-
-        </main>
-
-
-        <!-- FOOTER -->
-        <footer>
-            DUCTBOT PROJECT | DEVELOPMENT INTERFACE
-        </footer>
+        <button type="button" class="mode-btn" data-mode="display">
+            DISPLAY ONLY
+        </button>
 
     </div>
+
+    <!-- PC MOVEMENT -->
+    <div class="pc-controls">
+
+        <h3>Movement</h3>
+
+        <div class="direction-controls">
+
+            <button type="button" id="forward">▲</button>
+
+            <div class="middle-controls">
+                <button type="button" id="left">◀</button>
+                <button type="button" id="stop">■</button>
+                <button type="button" id="right">▶</button>
+            </div>
+
+            <button type="button" id="backward">▼</button>
+
+        </div>
+
+        <div class="keyboard-guide">
+            <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> Movement</p>
+            <p><kbd>SPACE</kbd> Stop</p>
+            <p><kbd>E</kbd> Brush ON / OFF</p>
+            <p><kbd>F</kbd> Flashlight ON / OFF</p>
+        </div>
+
+    </div>
+
+    <!-- MOBILE JOYSTICK -->
+    <div class="mobile-controls">
+
+        <h3>Virtual Joystick</h3>
+
+        <div class="joystick-area" id="joystick">
+
+            <div class="joystick-thumb" id="joystick-thumb">
+                <span>✥</span>
+            </div>
+
+        </div>
+
+        <p class="joystick-instruction">
+            Drag to control DuctBot
+        </p>
+
+        <button type="button" id="mobile-stop">
+            ■ STOP
+        </button>
+
+    </div>
+
+    <!-- SPEED -->
+    <div class="speed-control">
+
+        <label for="speed">Motor Speed</label>
+
+        <input
+            type="range"
+            id="speed"
+            min="0"
+            max="100"
+            value="50"
+        >
+
+        <span id="speed-value">50%</span>
+
+    </div>
+
+    <!-- MOBILE BRUSH CONTROLS -->
+    <div class="brush-controls">
+
+        <h3>Cleaning Brush</h3>
+
+        <div class="brush-buttons">
+
+            <button type="button" id="brush-start">
+                ▶ BRUSH START
+            </button>
+
+            <button type="button" id="brush-stop">
+                ■ BRUSH STOP
+            </button>
+
+        </div>
+
+        <p id="brush-status">Brush: OFF</p>
+
+    </div>
+
+    <!-- FLASHLIGHT -->
+    <div class="light-controls">
+
+        <div class="light-info">
+
+            <span class="light-icon">☀</span>
+
+            <div>
+                <h3>COB LED Flashlight</h3>
+                <p id="light-status">Light: OFF</p>
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            id="light-toggle"
+            aria-pressed="false"
+        >
+            LIGHT OFF
+        </button>
+
+    </div>
+
+    <!-- EMERGENCY STOP -->
+    <button type="button" id="emergency-stop">
+        ⚠ EMERGENCY STOP
+    </button>
+
+</section>
+
+
+            <!-- ACTIVITY / HISTORY PANEL -->
+<section class="activity-panel" id="activity">
+
+    <div class="section-heading">
+
+        <h2>System History</h2>
+
+        <button type="button" id="clear-history">
+            CLEAR HISTORY
+        </button>
+
+    </div>
+
+    <div class="activity-content" id="activity-content">
+
+        <p class="empty-history">
+            System waiting for initialization...
+        </p>
+
+    </div>
+
+</section>
 
 </body>
 </html>
