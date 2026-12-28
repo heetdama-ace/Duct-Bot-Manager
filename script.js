@@ -235,49 +235,149 @@ speedSlider.addEventListener("input", function() {
     robotSpeedDisplay.textContent = speedSlider.value + "%";
 });
 
-// CAMERA FEATURES
+// ==================================
+// DUAL CAMERA CONTROLS
+// ==================================
 
 const cameraPanel = document.getElementById("camera");
-const cameraScreen = document.getElementById("camera-screen");
-const cameraFeed = document.getElementById("camera-feed");
+const cameraView = document.getElementById("camera-view");
+
+const frontCamera = document.getElementById("front-camera");
+const rearCamera = document.getElementById("rear-camera");
+
+const frontFeed = document.getElementById("front-feed");
+const rearFeed = document.getElementById("rear-feed");
+
+const cameraModeButtons = document.querySelectorAll(".camera-mode");
 
 const pipBtn = document.getElementById("pip-btn");
 const fullscreenBtn = document.getElementById("fullscreen-btn");
 
+let currentCameraMode = "front";
+
+// CAMERA MODE SWITCHING
+
+function setCameraMode(mode) {
+
+    currentCameraMode = mode;
+
+    cameraModeButtons.forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.mode === mode
+        );
+    });
+
+    cameraView.classList.toggle("split", mode === "split");
+
+    frontCamera.classList.toggle(
+        "active",
+        mode === "front" || mode === "split"
+    );
+
+    rearCamera.classList.toggle(
+        "active",
+        mode === "rear" || mode === "split"
+    );
+
+    console.log("Camera mode:", mode.toUpperCase());
+}
+
+cameraModeButtons.forEach(button => {
+
+    button.addEventListener("click", function () {
+        setCameraMode(button.dataset.mode);
+    });
+
+});
+
+// INITIAL CAMERA MODE
+
+setCameraMode("front");
+
+
 // FULLSCREEN
+
 fullscreenBtn.addEventListener("click", async function () {
 
     try {
+
         if (!document.fullscreenElement) {
             await cameraPanel.requestFullscreen();
         } else {
             await document.exitFullscreen();
         }
+
     } catch (error) {
+
         console.error("Fullscreen error:", error);
+
     }
 
 });
 
+
 // PICTURE IN PICTURE
+
 pipBtn.addEventListener("click", async function () {
 
     try {
+
+        // Choose the visible camera.
+        // In split mode, PiP uses the front camera.
+
+        const selectedFeed =
+            currentCameraMode === "rear"
+                ? rearFeed
+                : frontFeed;
+
         if (!document.pictureInPictureEnabled) {
-            alert("Picture-in-Picture is not supported by this browser.");
+            alert("Picture-in-Picture is not supported.");
             return;
         }
 
         if (document.pictureInPictureElement) {
+
             await document.exitPictureInPicture();
-        } else if (cameraFeed.readyState >= 2 && !cameraFeed.paused) {
-            await cameraFeed.requestPictureInPicture();
+
+        } else if (
+            selectedFeed.readyState >= 2 &&
+            !selectedFeed.paused
+        ) {
+
+            await selectedFeed.requestPictureInPicture();
+
         } else {
-            alert("Camera feed is not available yet.");
+
+            alert("Selected camera feed is not available yet.");
+
         }
 
     } catch (error) {
+
         console.error("PiP error:", error);
+
     }
 
 });
+
+
+// VIDEO STATUS
+
+[frontFeed, rearFeed].forEach(video => {
+
+    video.addEventListener("playing", function () {
+        video.classList.add("is-playing");
+    });
+
+    video.addEventListener("pause", function () {
+        video.classList.remove("is-playing");
+    });
+
+    video.addEventListener("error", function () {
+        video.classList.remove("is-playing");
+    });
+
+});
+
+console.log("Dual Camera Interface Loaded");

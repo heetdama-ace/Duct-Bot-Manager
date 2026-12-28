@@ -112,13 +112,27 @@
 
             
 <!-- CAMERA PANEL -->
+<!-- CAMERA PANEL -->
 <section class="camera-panel" id="camera">
 
     <div class="section-heading">
         <h2>Live Camera</h2>
 
         <div class="camera-actions">
-            <span>CAM 01</span>
+
+            <div class="camera-modes">
+                <button type="button" class="camera-mode active" data-mode="front">
+                    FRONT
+                </button>
+
+                <button type="button" class="camera-mode" data-mode="rear">
+                    REAR
+                </button>
+
+                <button type="button" class="camera-mode" data-mode="split">
+                    SPLIT
+                </button>
+            </div>
 
             <button type="button" id="pip-btn" title="Picture in Picture">
                 PiP
@@ -127,21 +141,43 @@
             <button type="button" id="fullscreen-btn" title="Fullscreen">
                 ⛶
             </button>
+
         </div>
     </div>
 
-    <div class="camera-screen" id="camera-screen">
+    <div class="camera-view" id="camera-view">
 
-        <!-- Actual camera video will be connected here -->
-        <video id="camera-feed" autoplay muted playsinline></video>
+        <!-- FRONT CAMERA -->
+        <div class="camera-feed-container" id="front-camera">
 
-        <!-- Placeholder shown until camera is connected -->
-        <div class="camera-placeholder" id="camera-placeholder">
-            <p>CAMERA FEED UNAVAILABLE</p>
-            <span>Waiting for connection...</span>
+            <div class="camera-label">CAM 01 — FRONT</div>
+
+            <video id="front-feed" autoplay muted playsinline></video>
+
+            <div class="camera-placeholder">
+                <p>FRONT CAMERA UNAVAILABLE</p>
+                <span>Waiting for connection...</span>
+            </div>
+
+        </div>
+
+        <!-- REAR CAMERA -->
+        <div class="camera-feed-container" id="rear-camera">
+
+            <div class="camera-label">CAM 02 — REAR</div>
+
+            <video id="rear-feed" autoplay muted playsinline></video>
+
+            <div class="camera-placeholder">
+                <p>REAR CAMERA UNAVAILABLE</p>
+                <span>Waiting for connection...</span>
+            </div>
+
         </div>
 
     </div>
+
+</section>
 
 </section>
 
@@ -169,11 +205,6 @@
                     <article class="sensor-card">
                         <h3>Robot Speed</h3>
                         <p id="robot-speed-value">0%</p>
-                    </article>
-
-                    <article class="sensor-card">
-                        <h3>Temperature</h3>
-                        <p>-- °C</p>
                     </article>
 
                 </div>
