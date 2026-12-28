@@ -1,0 +1,1255 @@
+
+/* =========================================
+   DUCTBOT - COMPLETE DASHBOARD STYLESHEET
+   ========================================= */
+
+/* 1. GLOBAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #202125;
+    --panel: #292a2e;
+    --card: #38393e;
+    --border: #45464c;
+    --text: #eeeeef;
+    --muted: #99999e;
+    --green: #8be34f;
+    --green-dark: #6ebc35;
+    --red: #e74444;
+    --orange: #f0a43a;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* 2. SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 76px;
+    height: 100vh;
+    padding: 20px 10px;
+    background: #292a2e;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    z-index: 100;
+}
+
+.logo,
+.sidebar-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: var(--green);
+    color: #202125;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: 900;
+    flex-shrink: 0;
+}
+
+.sidebar-logo h2 {
+    font-size: inherit;
+}
+
+.sidebar nav,
+.sidebar .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.sidebar nav a,
+.sidebar .nav-links a {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 19px;
+    transition: 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar .nav-links a:hover,
+.sidebar nav a.active,
+.sidebar .nav-links a.active {
+    color: var(--green);
+    background: #38393e;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: var(--muted);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+
+/* 3. MAIN DASHBOARD AREA */
+
+.main-area {
+    margin-left: 76px;
+    width: calc(100% - 76px);
+    min-height: 100vh;
+    padding: 25px 30px;
+}
+
+main {
+    min-width: 0;
+}
+
+.dashboard {
+    width: 100%;
+    max-width: 1600px;
+    margin: auto;
+}
+
+
+/* 4. HEADER */
+
+header,
+.topbar,
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+header h1,
+.topbar h1,
+.dashboard-header h1 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+header p,
+.topbar p,
+.dashboard-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.robot-details h3 {
+    font-size: 13px;
+}
+
+.robot-details p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+}
+
+
+/* 5. DASHBOARD PANELS */
+
+section,
+.camera-panel,
+.sensor-panel,
+.control-panel,
+.activity-panel {
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.section-heading > span {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+/* 6. CAMERA PANEL */
+
+.camera-panel {
+    position: relative;
+}
+
+.camera-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.camera-modes {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.camera-mode,
+#pip-btn,
+#fullscreen-btn {
+    padding: 8px 12px;
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.camera-mode:hover,
+.camera-mode.active,
+#pip-btn:hover,
+#fullscreen-btn:hover {
+    background: var(--green);
+    color: #202125;
+    border-color: var(--green);
+}
+
+.camera-view {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Camera containers are controlled by active mode */
+
+.camera-feed-container {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 350px;
+    min-width: 0;
+    overflow: hidden;
+    background: #111318;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+/* FRONT mode */
+
+.camera-view:not(.split) #front-camera.active,
+.camera-view:not(.split) #rear-camera.active {
+    display: block;
+}
+
+/* SPLIT mode */
+
+.camera-view.split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.camera-view.split .camera-feed-container {
+    display: block;
+    height: 300px;
+}
+
+.camera-feed-container video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #111318;
+}
+
+.camera-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    padding: 6px 10px;
+    background: rgba(20, 21, 24, 0.85);
+    color: var(--green);
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.camera-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--muted);
+    background: #111318;
+    font-size: 12px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.camera-feed-container video.is-playing + .camera-placeholder {
+    display: none;
+}
+
+/* Fullscreen */
+
+.camera-panel:fullscreen {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 20px;
+    background: var(--background);
+    border: none;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.camera-panel:fullscreen .camera-view {
+    flex: 1;
+    min-height: 0;
+}
+
+.camera-panel:fullscreen .camera-feed-container {
+    height: 100%;
+}
+
+
+/* 7. SENSOR PANEL */
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.sensor-card {
+    min-width: 0;
+    padding: 17px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.sensor-card h3 {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.sensor-card .sensor-value,
+.sensor-card strong {
+    color: var(--green);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.sensor-card p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+
+/* 8. OPERATING MODES */
+
+.operating-modes {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 12px;
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.mode-btn:hover,
+.mode-btn.active {
+    background: var(--green);
+    color: #202125;
+    border-color: var(--green);
+}
+
+
+/* 9. PC MOVEMENT CONTROLS */
+
+.pc-controls h3,
+.mobile-controls h3,
+.brush-controls h3,
+.light-controls h3 {
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.direction-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 20px auto;
+}
+
+.direction-controls button {
+    width: 58px;
+    height: 48px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 19px;
+    touch-action: none;
+    user-select: none;
+}
+
+.direction-controls button:hover,
+.direction-controls button:active {
+    background: var(--green);
+    color: #202125;
+}
+
+.middle-controls {
+    display: flex;
+    gap: 8px;
+}
+
+#stop {
+    background: #4b3030;
+    color: #ff7777;
+}
+
+#stop:hover {
+    background: var(--red);
+    color: white;
+}
+
+
+/* 10. KEYBOARD GUIDE */
+
+.keyboard-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    max-width: 260px;
+    margin-top: 18px;
+    padding: 14px;
+    background: var(--card);
+    border-radius: 9px;
+}
+
+.keyboard-guide p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #b5b5b9;
+    font-size: 11px;
+}
+
+.keyboard-guide kbd {
+    min-width: 28px;
+    padding: 4px 7px;
+    text-align: center;
+    color: var(--green);
+    background: var(--background);
+    border: 1px solid #505157;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+
+/* 11. MOBILE JOYSTICK */
+
+.mobile-controls {
+    display: none;
+    text-align: center;
+}
+
+.joystick-area {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 15px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #202125;
+    border: 2px solid #505157;
+    border-radius: 50%;
+    touch-action: none;
+    user-select: none;
+}
+
+.joystick-area::before {
+    content: "";
+    position: absolute;
+    width: 70%;
+    height: 70%;
+    border: 1px dashed #505157;
+    border-radius: 50%;
+}
+
+.joystick-thumb {
+    position: relative;
+    z-index: 2;
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--green);
+    color: #202125;
+    border-radius: 50%;
+    font-size: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+    touch-action: none;
+    user-select: none;
+}
+
+.joystick-instruction {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+#mobile-stop {
+    padding: 11px 25px;
+    background: #4b3030;
+    color: #ff7777;
+    border: 1px solid var(--red);
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#mobile-stop:hover {
+    background: var(--red);
+    color: white;
+}
+
+
+/* 12. SPEED CONTROL */
+
+.speed-control {
+    margin-top: 22px;
+    padding: 15px;
+    background: var(--card);
+    border-radius: 9px;
+}
+
+.speed-control label {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+#speed {
+    width: 100%;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+#speed-value {
+    display: block;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 8px;
+}
+
+
+/* 13. BRUSH CONTROLS */
+
+.brush-controls {
+    margin-top: 18px;
+    padding: 15px;
+    background: var(--card);
+    border-radius: 9px;
+}
+
+.brush-buttons {
+    display: none;
+    gap: 10px;
+}
+
+.brush-buttons button {
+    flex: 1;
+    padding: 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: bold;
+}
+
+#brush-start {
+    background: #30482b;
+    color: var(--green);
+}
+
+#brush-stop {
+    background: #4b3030;
+    color: #ff7777;
+}
+
+#brush-start:hover {
+    background: var(--green);
+    color: #202125;
+}
+
+#brush-stop:hover {
+    background: var(--red);
+    color: white;
+}
+
+#brush-status,
+#light-status {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+
+/* 14. LIGHT CONTROLS */
+
+.light-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--card);
+    border-radius: 9px;
+}
+
+.light-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.light-icon {
+    color: var(--orange);
+    font-size: 23px;
+}
+
+.light-info h3 {
+    margin: 0;
+}
+
+.light-info p {
+    margin-top: 5px;
+}
+
+#light-toggle {
+    display: none;
+    padding: 9px 13px;
+    background: #414247;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+#light-toggle.active {
+    background: var(--green);
+    color: #202125;
+}
+
+
+/* 15. EMERGENCY STOP */
+
+#emergency-stop {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    background: #4b2525;
+    color: #ff7777;
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#emergency-stop:hover {
+    background: var(--red);
+    color: white;
+}
+
+
+/* 16. DISPLAY ONLY MODE */
+
+body.mode-display .pc-controls,
+body.mode-display .speed-control,
+body.mode-display .brush-controls,
+body.mode-display .light-controls,
+body.mode-display #emergency-stop {
+    display: none;
+}
+
+
+/* 17. SYSTEM HISTORY */
+
+#clear-history {
+    padding: 8px 12px;
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+#clear-history:hover {
+    background: var(--red);
+    color: white;
+}
+
+.activity-content {
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.history-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-entry:last-child {
+    border-bottom: none;
+}
+
+.history-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.history-message {
+    color: var(--text);
+    font-size: 12px;
+}
+
+.history-category {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.history-time {
+    color: var(--green);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.empty-history {
+    padding: 12px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* 18. MOBILE RESPONSIVENESS */
+
+@media (max-width: 850px) {
+
+    body {
+        padding-bottom: 20px;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 62px;
+        padding: 8px 14px;
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 10px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .logo,
+    .sidebar-logo {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .sidebar nav,
+    .sidebar .nav-links {
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: 5px;
+        overflow-x: auto;
+    }
+
+    .sidebar nav a,
+    .sidebar .nav-links a {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    .main-area {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    header,
+    .topbar,
+    .dashboard-header {
+        margin-bottom: 15px;
+    }
+
+    header h1,
+    .topbar h1,
+    .dashboard-header h1 {
+        font-size: 19px;
+    }
+
+    section,
+    .camera-panel,
+    .sensor-panel,
+    .control-panel,
+    .activity-panel {
+        padding: 15px;
+        margin-bottom: 14px;
+    }
+
+    .camera-panel {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .camera-view:not(.split) .camera-feed-container {
+        height: 155px;
+    }
+
+    .camera-view.split .camera-feed-container {
+        height: 125px;
+    }
+
+    .camera-view.split {
+        gap: 6px;
+    }
+
+    .camera-actions {
+        gap: 7px;
+        margin-bottom: 10px;
+    }
+
+    .camera-mode,
+    #pip-btn,
+    #fullscreen-btn {
+        padding: 7px 9px;
+        font-size: 9px;
+    }
+
+    .sensor-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .sensor-card {
+        padding: 11px 8px;
+    }
+
+    .sensor-card h3 {
+        font-size: 9px;
+    }
+
+    .sensor-card .sensor-value,
+    .sensor-card strong {
+        font-size: 19px;
+    }
+
+    /* Mobile controls */
+
+    .pc-controls {
+        display: none !important;
+    }
+
+    .mobile-controls {
+        display: block !important;
+    }
+
+    .direction-controls {
+        display: none !important;
+    }
+
+    .operating-modes {
+        display: none !important;
+    }
+
+    .brush-buttons {
+        display: flex;
+    }
+
+    #light-toggle {
+        display: block;
+    }
+
+    .control-panel {
+        max-height: none;
+    }
+
+    body.mode-display .mobile-controls,
+    body.mode-display .speed-control,
+    body.mode-display .brush-controls,
+    body.mode-display .light-controls,
+    body.mode-display #emergency-stop {
+        display: block !important;
+    }
+
+    body.mode-display .brush-buttons {
+        display: flex !important;
+    }
+
+    .keyboard-guide {
+        display: none;
+    }
+
+    .activity-content {
+        max-height: 220px;
+    }
+}
+
+
+/* 19. SMALL MOBILE SCREENS */
+
+@media (max-width: 480px) {
+
+    .main-area {
+        padding: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 14px;
+    }
+
+    .camera-view:not(.split) .camera-feed-container {
+        height: 145px;
+    }
+
+    .camera-view.split .camera-feed-container {
+        height: 110px;
+    }
+
+    .camera-label {
+        top: 7px;
+        left: 7px;
+        padding: 4px 7px;
+        font-size: 8px;
+    }
+
+    .joystick-area {
+        width: 150px;
+        height: 150px;
+    }
+
+    .joystick-thumb {
+        width: 62px;
+        height: 62px;
+    }
+
+    .sensor-card .sensor-value,
+    .sensor-card strong {
+        font-size: 17px;
+    }
+
+    .brush-buttons button {
+        padding: 10px 5px;
+        font-size: 9px;
+    }
+
+    .history-entry {
+        padding: 11px 3px;
+    }
+}
+
+
+/* 20. VERY SMALL SCREENS */
+
+@media (max-width: 350px) {
+
+    .sidebar nav a,
+    .sidebar .nav-links a {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .camera-mode,
+    #pip-btn,
+    #fullscreen-btn {
+        padding: 6px;
+        font-size: 8px;
+    }
+
+    .sensor-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   DUCTBOT - PC / MOBILE CONTROL SEPARATION
+   ========================================= */
+
+/* PC: 851px and above */
+@media (min-width: 851px) {
+
+    .pc-controls {
+        display: block !important;
+    }
+
+    .mobile-controls {
+        display: none !important;
+    }
+
+    .operating-modes {
+        display: flex !important;
+    }
+
+    .keyboard-guide {
+        display: flex !important;
+    }
+
+    .direction-controls {
+        display: flex !important;
+    }
+
+    .brush-buttons {
+        display: none !important;
+    }
+
+    #light-toggle {
+        display: none !important;
+    }
+
+    #mobile-stop {
+        display: none !important;
+    }
+}
+
+
+/* MOBILE: 850px and below */
+@media (max-width: 850px) {
+
+    /* Hide PC interface */
+    .pc-controls {
+        display: none !important;
+    }
+
+    .operating-modes {
+        display: none !important;
+    }
+
+    .keyboard-guide {
+        display: none !important;
+    }
+
+    .direction-controls {
+        display: none !important;
+    }
+
+    /* Show mobile joystick */
+    .mobile-controls {
+        display: block !important;
+        text-align: center;
+    }
+
+    .joystick-area {
+        display: flex;
+        width: 180px;
+        height: 180px;
+        margin: 18px auto;
+    }
+
+    #mobile-stop {
+        display: inline-block !important;
+    }
+
+    /* Mobile brush buttons */
+    .brush-buttons {
+        display: flex !important;
+        gap: 10px;
+    }
+
+    .brush-buttons button {
+        flex: 1;
+    }
+
+    /* Mobile flashlight */
+    #light-toggle {
+        display: block !important;
+    }
+
+    /* Keep remaining mobile controls visible */
+    .speed-control {
+        display: block !important;
+    }
+
+    .brush-controls {
+        display: block !important;
+    }
+
+    .light-controls {
+        display: flex !important;
+    }
+
+    #emergency-stop {
+        display: block !important;
+    }
+
+    .control-panel {
+        max-height: none;
+        overflow: visible;
+    }
+}
+
+
+/* SMALL MOBILE SCREENS */
+@media (max-width: 480px) {
+
+    .joystick-area {
+        width: 155px;
+        height: 155px;
+    }
+
+    .joystick-thumb {
+        width: 65px;
+        height: 65px;
+    }
+}
+/* ===== COLOR SCHEME: PC + MOBILE ===== */
+:root {
+    --background: #0e1621;
+    --panel: #162231;
+    --card: #203044;
+    --border: #324760;
+    --text: #eef3f8;
+    --muted: #93a7bd;
+    --green: #ffb830;        /* main accent, now amber */
+    --green-dark: #e09a12;
+    --red: #e5383b;
+    --orange: #ffb830;
+}
+
+.sidebar { background: var(--panel); }
+.sidebar nav a:hover,
+.sidebar nav a.active { background: var(--card); }
+
+.camera-feed-container,
+.camera-placeholder,
+.camera-feed-container video { background: #080e16; }
+.camera-label { background: rgba(8, 14, 22, 0.85); }
+
+.keyboard-guide p { color: var(--muted); }
+.keyboard-guide kbd { border-color: var(--border); }
+
+.joystick-area { background: var(--background); border-color: var(--border); }
+.joystick-area::before { border-color: var(--border); }
+
+#light-toggle { background: var(--border); }
+#brush-start { background: #173f3b; color: #4be3c4; }
+#brush-stop,
+#stop,
+#mobile-stop { background: #3d2430; color: #ff8f8f; }
+#emergency-stop { background: #e5383b; color: #fff; }

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>DUCTBOT | Robotics Control System</title>
+
+<link rel="stylesheet" href="style2.css">
+<script src="script2.js" defer></script>
+</head>
+
+</head>
+<body>
+<aside class="sidebar">
+<div class="sidebar-logo"><h2>D</h2></div>
+<nav class="navigation">
+<a href="#overview" class="nav-item active" title="Overview"><span>⌂</span></a>
+<a href="#camera" class="nav-item" title="Camera"><span>◎</span></a>
+<a href="#sensors" class="nav-item" title="Sensors"><span>◉</span></a>
+<a href="#controls" class="nav-item" title="Controls"><span>⌘</span></a>
+<a href="#activity" class="nav-item" title="Activity"><span>▤</span></a>
+</nav>
+<div class="sidebar-bottom"><span>⚙</span></div>
+</aside>
+
+<div class="main-area">
+<header class="topbar">
+<div class="brand"><h1>DUCTBOT</h1><p>ROBOTICS CONTROL SYSTEM</p></div>
+<div class="robot-details"><h3>Locomotion &amp; Obstacle Detection</h3><p>Robot ID: DB-001</p></div>
+<div class="connection"><span class="status-dot"></span><span>OFFLINE</span></div>
+</header>
+
+<main class="dashboard">
+<section class="robot-info" id="overview">
+<div class="section-heading"><h2>Robot Overview</h2><span>SYSTEM STATUS</span></div>
+<div class="overview-details">
+<div><h3>DUCTBOT</h3><p>Robot Name</p></div>
+<div><h3>DB-001</h3><p>Robot Identification</p></div>
+<div><h3>Manual</h3><p>Operating Mode</p></div>
+</div>
+</section>
+
+<section class="camera-panel" id="camera">
+<div class="section-heading">
+<h2>Live Camera</h2>
+<div class="camera-actions">
+<div class="camera-modes">
+<button type="button" class="camera-mode active" data-mode="front">FRONT</button>
+<button type="button" class="camera-mode" data-mode="rear">REAR</button>
+<button type="button" class="camera-mode" data-mode="split">SPLIT</button>
+</div>
+<button type="button" id="pip-btn" title="Picture in Picture">PiP</button>
+<button type="button" id="fullscreen-btn" title="Fullscreen">⛶</button>
+</div>
+</div>
+<div class="camera-view" id="camera-view">
+<div class="camera-feed-container" id="front-camera">
+  <div class="camera-label">CAM 01 — FRONT</div>
+  <video id="front-feed" autoplay muted playsinline></video>
+  <div class="camera-placeholder"><p>FRONT CAMERA UNAVAILABLE</p><span>Waiting for connection...</span></div>
+</div>
+<div class="camera-feed-container" id="rear-camera">
+  <div class="camera-label">CAM 02 — REAR</div>
+  <video id="rear-feed" autoplay muted playsinline></video>
+  <div class="camera-placeholder"><p>REAR CAMERA UNAVAILABLE</p><span>Waiting for connection...</span></div>
+</div>
+</div>
+</section>
+
+<section class="sensor-panel" id="sensors">
+<div class="section-heading"><h2>Sensor Monitoring</h2><span>LIVE DATA</span></div>
+<div class="sensor-grid">
+<article class="sensor-card"><h3>Distance</h3><p id="distance-value">-- cm</p></article>
+<article class="sensor-card"><h3>Obstacle Status</h3><p id="obstacle-value">Unknown</p></article>
+<article class="sensor-card"><h3>Robot Speed</h3><p id="robot-speed-value">0%</p></article>
+</div>
+</section>
+
+<section class="control-panel" id="controls">
+<div class="section-heading"><h2>Robot Controls</h2><span>MANUAL MODE</span></div>
+<div class="operating-modes">
+<button type="button" class="mode-btn active" data-mode="pc">PC CONTROL</button>
+<button type="button" class="mode-btn" data-mode="display">DISPLAY ONLY</button>
+</div>
+<div class="pc-controls">
+<h3>Movement</h3>
+<div class="direction-controls">
+<button type="button" id="forward">▲</button>
+<div class="middle-controls">
+<button type="button" id="left">◀</button>
+<button type="button" id="stop">■</button>
+<button type="button" id="right">▶</button>
+</div>
+<button type="button" id="backward">▼</button>
+</div>
+<div class="keyboard-guide">
+<p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> Movement</p>
+<p><kbd>SPACE</kbd> Stop</p>
+<p><kbd>E</kbd> Brush ON / OFF</p>
+<p><kbd>F</kbd> Flashlight ON / OFF</p>
+</div>
+</div>
+<div class="mobile-controls">
+<h3>Virtual Joystick</h3>
+<div class="joystick-area" id="joystick"><div class="joystick-thumb" id="joystick-thumb"><span>✥</span></div></div>
+<p class="joystick-instruction">Drag to control DuctBot</p>
+<button type="button" id="mobile-stop">■ STOP</button>
+</div>
+<div class="speed-control">
+<label for="speed">Motor Speed</label>
+<input type="range" id="speed" min="0" max="100" value="50">
+<span id="speed-value">50%</span>
+</div>
+<div class="brush-controls">
+<h3>Cleaning Brush</h3>
+<div class="brush-buttons">
+<button type="button" id="brush-start">▶ BRUSH START</button>
+<button type="button" id="brush-stop">■ BRUSH STOP</button>
+</div>
+<p id="brush-status">Brush: OFF</p>
+</div>
+<div class="light-controls">
+<div class="light-info"><span class="light-icon">☀</span><div><h3>COB LED Flashlight</h3><p id="light-status">Light: OFF</p></div></div>
+<button type="button" id="light-toggle" aria-pressed="false">LIGHT OFF</button>
+</div>
+<button type="button" id="emergency-stop">⚠ EMERGENCY STOP</button>
+</section>
+
+<section class="activity-panel" id="activity">
+<div class="section-heading"><h2>System History</h2><button type="button" id="clear-history">CLEAR HISTORY</button></div>
+<div class="activity-content" id="activity-content"><p class="empty-history">System waiting for initialization...</p></div>
+</section>
+</main>
+</div>
+</body>
+</html>
