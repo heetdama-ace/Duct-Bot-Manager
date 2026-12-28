@@ -1087,3 +1087,134 @@ body.mode-display #emergency-stop {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================
+   DUCTBOT - PC / MOBILE CONTROL SEPARATION
+   ========================================= */
+
+/* PC: 851px and above */
+@media (min-width: 851px) {
+
+    .pc-controls {
+        display: block !important;
+    }
+
+    .mobile-controls {
+        display: none !important;
+    }
+
+    .operating-modes {
+        display: flex !important;
+    }
+
+    .keyboard-guide {
+        display: flex !important;
+    }
+
+    .direction-controls {
+        display: flex !important;
+    }
+
+    .brush-buttons {
+        display: none !important;
+    }
+
+    #light-toggle {
+        display: none !important;
+    }
+
+    #mobile-stop {
+        display: none !important;
+    }
+}
+
+
+/* MOBILE: 850px and below */
+@media (max-width: 850px) {
+
+    /* Hide PC interface */
+    .pc-controls {
+        display: none !important;
+    }
+
+    .operating-modes {
+        display: none !important;
+    }
+
+    .keyboard-guide {
+        display: none !important;
+    }
+
+    .direction-controls {
+        display: none !important;
+    }
+
+    /* Show mobile joystick */
+    .mobile-controls {
+        display: block !important;
+        text-align: center;
+    }
+
+    .joystick-area {
+        display: flex;
+        width: 180px;
+        height: 180px;
+        margin: 18px auto;
+    }
+
+    #mobile-stop {
+        display: inline-block !important;
+    }
+
+    /* Mobile brush buttons */
+    .brush-buttons {
+        display: flex !important;
+        gap: 10px;
+    }
+
+    .brush-buttons button {
+        flex: 1;
+    }
+
+    /* Mobile flashlight */
+    #light-toggle {
+        display: block !important;
+    }
+
+    /* Keep remaining mobile controls visible */
+    .speed-control {
+        display: block !important;
+    }
+
+    .brush-controls {
+        display: block !important;
+    }
+
+    .light-controls {
+        display: flex !important;
+    }
+
+    #emergency-stop {
+        display: block !important;
+    }
+
+    .control-panel {
+        max-height: none;
+        overflow: visible;
+    }
+}
+
+
+/* SMALL MOBILE SCREENS */
+@media (max-width: 480px) {
+
+    .joystick-area {
+        width: 155px;
+        height: 155px;
+    }
+
+    .joystick-thumb {
+        width: 65px;
+        height: 65px;
+    }
+}
