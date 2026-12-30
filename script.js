@@ -1,7 +1,10 @@
 
 /* =========================================
    DUCTBOT - COMPLETE DASHBOARD JAVASCRIPT
-   ========================================= */
+   LOCAL PYTHON BACKEND CONNECTION
+   PC + MOBILE CONTROL SUPPORT
+   PYTHON + OPENCV CAMERA INTEGRATION
+========================================= */
 
 
 /* =========================================
@@ -62,7 +65,46 @@ let joystickPointerId = null;
 
 
 /* =========================================
-   3. SYSTEM HISTORY
+   3. BACKEND COMMUNICATION
+========================================= */
+
+async function sendCommand() {
+
+    const command = {
+        move: currentMovement,
+        speed: currentSpeed,
+        brush: brushOn,
+        light: lightOn,
+        estop: emergencyActive
+    };
+
+    try {
+
+        const response = await fetch("/api/cmd", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(command)
+        });
+
+        if (!response.ok) {
+            throw new Error("Backend rejected command: " + response.status);
+        }
+
+        const result = await response.json();
+
+        console.log("Backend command accepted:", result);
+
+    } catch (error) {
+
+        console.error("Backend communication error:", error);
+    }
+}
+
+
+/* =========================================
+   4. SYSTEM HISTORY
 ========================================= */
 
 function addHistory(message, category = "SYSTEM") {
@@ -127,7 +169,7 @@ addHistory("Dashboard initialized", "SYSTEM");
 
 
 /* =========================================
-   4. MOVEMENT CONTROL
+   5. MOVEMENT CONTROL
 ========================================= */
 
 function moveRobot(direction) {
@@ -148,19 +190,26 @@ function moveRobot(direction) {
     addHistory("Robot moving " + direction, "MOVEMENT");
 
     updateRobotSpeed();
+
+    sendCommand();
 }
 
 function stopRobot() {
 
-    if (currentMovement === "STOPPED") return;
+    const wasMoving = currentMovement !== "STOPPED";
 
     currentMovement = "STOPPED";
 
-    console.log("Robot stopped");
+    if (wasMoving) {
 
-    addHistory("Robot movement stopped", "MOVEMENT");
+        console.log("Robot stopped");
+
+        addHistory("Robot movement stopped", "MOVEMENT");
+    }
 
     updateRobotSpeed();
+
+    sendCommand();
 }
 
 function updateRobotSpeed() {
@@ -176,7 +225,7 @@ function updateRobotSpeed() {
 
 
 /* =========================================
-   5. PC DIRECTION BUTTONS
+   6. DIRECTION BUTTONS
 ========================================= */
 
 function setupMovementButton(button, direction) {
@@ -185,7 +234,7 @@ function setupMovementButton(button, direction) {
 
     button.addEventListener("pointerdown", (event) => {
 
-        if (currentMode !== "pc" || isMobile.matches) return;
+        if (currentMode !== "pc") return;
 
         event.preventDefault();
 
@@ -212,18 +261,18 @@ setupMovementButton(leftBtn, "LEFT");
 setupMovementButton(rightBtn, "RIGHT");
 
 if (stopBtn) {
-    stopBtn.addEventListener("click", stopRobot);
-}
 
-if (stopBtn) {
     stopBtn.addEventListener("click", () => {
+
         pressedKeys.clear();
+
+        stopRobot();
     });
 }
 
 
 /* =========================================
-   6. KEYBOARD CONTROL
+   7. KEYBOARD CONTROL
 ========================================= */
 
 function isTyping(event) {
@@ -240,7 +289,7 @@ function isTyping(event) {
 
 function updateKeyboardMovement() {
 
-    if (currentMode !== "pc" || isMobile.matches || emergencyActive) {
+    if (currentMode !== "pc" || emergencyActive) {
         return;
     }
 
@@ -273,7 +322,7 @@ document.addEventListener("keydown", (event) => {
 
     const key = event.key.toLowerCase();
 
-    if (currentMode !== "pc" || isMobile.matches) return;
+    if (currentMode !== "pc") return;
 
     if (["w", "a", "s", "d", " "].includes(key)) {
         event.preventDefault();
@@ -282,8 +331,11 @@ document.addEventListener("keydown", (event) => {
     if (event.repeat && ["e", "f"].includes(key)) return;
 
     if (key === " ") {
+
         pressedKeys.clear();
+
         stopRobot();
+
         return;
     }
 
@@ -336,12 +388,10 @@ document.addEventListener("visibilitychange", () => {
 
 
 /* =========================================
-   7. PC OPERATING MODES
+   8. OPERATING MODES
 ========================================= */
 
 function setOperatingMode(mode) {
-
-    if (isMobile.matches) return;
 
     currentMode = mode;
 
@@ -360,7 +410,9 @@ function setOperatingMode(mode) {
 
     pressedKeys.clear();
 
-    stopRobot();
+    if (mode === "display") {
+        stopRobot();
+    }
 
     addHistory(
         mode === "pc"
@@ -380,7 +432,7 @@ modeButtons.forEach(button => {
 
 
 /* =========================================
-   8. SPEED CONTROL
+   9. SPEED CONTROL
 ========================================= */
 
 if (speedSlider) {
@@ -394,6 +446,8 @@ if (speedSlider) {
         }
 
         updateRobotSpeed();
+
+        sendCommand();
     }
 
     speedSlider.addEventListener("input", updateSpeed);
@@ -411,7 +465,7 @@ if (speedSlider) {
 
 
 /* =========================================
-   9. BRUSH CONTROL
+   10. BRUSH CONTROL
 ========================================= */
 
 function updateBrushStatus() {
@@ -437,6 +491,8 @@ function toggleBrush() {
     );
 
     console.log("Brush:", brushOn ? "ON" : "OFF");
+
+    sendCommand();
 }
 
 function startBrush() {
@@ -448,6 +504,8 @@ function startBrush() {
     updateBrushStatus();
 
     addHistory("Cleaning brush started", "CLEANING");
+
+    sendCommand();
 }
 
 function stopBrush() {
@@ -459,6 +517,8 @@ function stopBrush() {
     updateBrushStatus();
 
     addHistory("Cleaning brush stopped", "CLEANING");
+
+    sendCommand();
 }
 
 if (brushStartBtn) {
@@ -471,7 +531,7 @@ if (brushStopBtn) {
 
 
 /* =========================================
-   10. COB LED FLASHLIGHT
+   11. COB LED FLASHLIGHT
 ========================================= */
 
 function updateLightStatus() {
@@ -508,6 +568,8 @@ function toggleLight() {
         lightOn ? "COB LED turned ON" : "COB LED turned OFF",
         "LIGHTING"
     );
+
+    sendCommand();
 }
 
 if (lightToggleBtn) {
@@ -516,7 +578,7 @@ if (lightToggleBtn) {
 
 
 /* =========================================
-   11. EMERGENCY STOP
+   12. EMERGENCY STOP
 ========================================= */
 
 function emergencyStop() {
@@ -525,12 +587,12 @@ function emergencyStop() {
 
     pressedKeys.clear();
 
-    stopRobot();
-
-    stopBrush();
-
+    currentMovement = "STOPPED";
+    brushOn = false;
     lightOn = false;
 
+    updateRobotSpeed();
+    updateBrushStatus();
     updateLightStatus();
 
     addHistory(
@@ -539,6 +601,8 @@ function emergencyStop() {
     );
 
     console.warn("Emergency stop activated");
+
+    sendCommand();
 
     alert(
         "EMERGENCY STOP ACTIVATED\n\n" +
@@ -553,7 +617,7 @@ if (emergencyBtn) {
 
 
 /* =========================================
-   12. MOBILE JOYSTICK
+   13. MOBILE JOYSTICK
 ========================================= */
 
 if (joystick && joystickThumb) {
@@ -573,7 +637,7 @@ if (joystick && joystickThumb) {
 
     function handleJoystick(event) {
 
-        if (emergencyActive) return;
+        if (emergencyActive || currentMode !== "pc") return;
 
         const rect = joystick.getBoundingClientRect();
 
@@ -613,7 +677,9 @@ if (joystick && joystickThumb) {
 
     joystick.addEventListener("pointerdown", (event) => {
 
-        if (!isMobile.matches || emergencyActive) return;
+        if (!isMobile.matches || emergencyActive || currentMode !== "pc") {
+            return;
+        }
 
         event.preventDefault();
 
@@ -639,14 +705,30 @@ if (joystick && joystickThumb) {
     });
 
     joystick.addEventListener("pointercancel", resetJoystick);
+
+    joystick.addEventListener("lostpointercapture", () => {
+
+        if (joystickPointerId !== null) {
+            resetJoystick();
+        }
+    });
 }
 
 
 /* =========================================
-   13. MOBILE STOP BUTTON
+   14. MOBILE STOP BUTTON
 ========================================= */
 
 const mobileStopBtn = document.getElementById("mobile-stop");
+
+function resetMobileJoystick() {
+
+    if (joystickThumb) {
+        joystickThumb.style.transform = "translate(0px, 0px)";
+    }
+
+    joystickPointerId = null;
+}
 
 if (mobileStopBtn) {
 
@@ -654,17 +736,15 @@ if (mobileStopBtn) {
 
         pressedKeys.clear();
 
-        stopRobot();
+        resetMobileJoystick();
 
-        if (joystickThumb) {
-            joystickThumb.style.transform = "translate(0px, 0px)";
-        }
+        stopRobot();
     });
 }
 
 
 /* =========================================
-   14. SENSOR SIMULATION
+   15. SENSOR SIMULATION
 ========================================= */
 
 function updateSensors() {
@@ -706,7 +786,7 @@ setInterval(updateSensors, 2000);
 
 
 /* =========================================
-   15. CAMERA CONTROLS
+   16. CAMERA ELEMENTS
 ========================================= */
 
 const cameraPanel = document.getElementById("camera");
@@ -725,6 +805,111 @@ const fullscreenBtn = document.getElementById("fullscreen-btn");
 
 let currentCameraMode = "front";
 
+
+/* =========================================
+   17. CAMERA PLACEHOLDER CONTROL
+========================================= */
+
+function setCameraConnection(container, connected) {
+
+    if (!container) return;
+
+    const placeholder = container.querySelector(".camera-placeholder");
+
+    if (placeholder) {
+
+        placeholder.style.display =
+            connected ? "none" : "flex";
+    }
+
+    const feed = container.querySelector("img, video");
+
+    if (feed) {
+
+        feed.classList.toggle("is-playing", connected);
+    }
+}
+
+
+/* =========================================
+   18. FRONT CAMERA - OPENCV MJPEG
+========================================= */
+
+// The Python backend provides an MJPEG stream.
+// An IMG element is required instead of VIDEO.
+
+if (frontFeed) {
+
+    // Ensure the stream uses the local backend.
+    frontFeed.src = "/video/front";
+
+    frontFeed.addEventListener("load", () => {
+
+        setCameraConnection(frontCamera, true);
+
+        console.log("Front OpenCV camera connected.");
+
+        addHistory(
+            "Front OpenCV camera connected",
+            "CAMERA"
+        );
+    });
+
+    frontFeed.addEventListener("error", () => {
+
+        setCameraConnection(frontCamera, false);
+
+        console.error("Front camera stream unavailable.");
+
+        addHistory(
+            "Front camera connection error",
+            "CAMERA"
+        );
+    });
+}
+
+
+/* =========================================
+   19. REAR CAMERA - FUTURE VIDEO SOURCE
+========================================= */
+
+if (rearFeed) {
+
+    rearFeed.addEventListener("playing", () => {
+
+        setCameraConnection(rearCamera, true);
+
+        console.log("Rear camera connected.");
+
+        addHistory(
+            "Rear camera connected",
+            "CAMERA"
+        );
+    });
+
+    rearFeed.addEventListener("pause", () => {
+
+        setCameraConnection(rearCamera, false);
+    });
+
+    rearFeed.addEventListener("error", () => {
+
+        setCameraConnection(rearCamera, false);
+
+        console.error("Rear camera unavailable.");
+
+        addHistory(
+            "Rear camera connection error",
+            "CAMERA"
+        );
+    });
+}
+
+
+/* =========================================
+   20. CAMERA MODE SWITCHING
+========================================= */
+
 function setCameraMode(mode) {
 
     if (!cameraView || !frontCamera || !rearCamera) return;
@@ -739,7 +924,10 @@ function setCameraMode(mode) {
         );
     });
 
-    cameraView.classList.toggle("split", mode === "split");
+    cameraView.classList.toggle(
+        "split",
+        mode === "split"
+    );
 
     frontCamera.classList.toggle(
         "active",
@@ -766,7 +954,7 @@ setCameraMode("front");
 
 
 /* =========================================
-   16. FULLSCREEN CAMERA
+   21. FULLSCREEN CAMERA
 ========================================= */
 
 if (fullscreenBtn && cameraPanel) {
@@ -793,19 +981,29 @@ if (fullscreenBtn && cameraPanel) {
 
 
 /* =========================================
-   17. PICTURE IN PICTURE
+   22. PICTURE IN PICTURE
 ========================================= */
+
+// Native PiP requires a compatible VIDEO element.
+// The front camera is an IMG/MJPEG stream.
+// Therefore native PiP is not available for FRONT.
 
 if (pipBtn) {
 
     pipBtn.addEventListener("click", async () => {
 
-        const selectedFeed =
-            currentCameraMode === "rear"
-                ? rearFeed
-                : frontFeed;
+        if (currentCameraMode === "front" ||
+            currentCameraMode === "split") {
 
-        if (!selectedFeed) return;
+            alert(
+                "Native Picture-in-Picture is not available " +
+                "for the OpenCV MJPEG camera stream."
+            );
+
+            return;
+        }
+
+        if (!rearFeed) return;
 
         try {
 
@@ -815,17 +1013,15 @@ if (pipBtn) {
 
             } else if (
                 document.pictureInPictureEnabled &&
-                selectedFeed.readyState >= 2 &&
-                !selectedFeed.paused
+                rearFeed.readyState >= 2 &&
+                !rearFeed.paused
             ) {
 
-                await selectedFeed.requestPictureInPicture();
+                await rearFeed.requestPictureInPicture();
 
             } else {
 
-                alert(
-                    "Camera stream is not ready for Picture-in-Picture."
-                );
+                alert("Rear camera stream is not ready for PiP.");
             }
 
         } catch (error) {
@@ -837,66 +1033,43 @@ if (pipBtn) {
 
 
 /* =========================================
-   18. CAMERA CONNECTION STATUS
+   23. FULLSCREEN STATE
 ========================================= */
 
-[frontFeed, rearFeed].forEach((feed, index) => {
+document.addEventListener("fullscreenchange", () => {
 
-    if (!feed) return;
+    if (!fullscreenBtn) return;
 
-    const cameraName = index === 0 ? "Front" : "Rear";
-
-    feed.addEventListener("playing", () => {
-
-        feed.classList.add("is-playing");
-
-        addHistory(cameraName + " camera connected", "CAMERA");
-    });
-
-    feed.addEventListener("pause", () => {
-
-        feed.classList.remove("is-playing");
-    });
-
-    feed.addEventListener("error", () => {
-
-        feed.classList.remove("is-playing");
-
-        addHistory(cameraName + " camera connection error", "CAMERA");
-    });
+    fullscreenBtn.textContent =
+        document.fullscreenElement ? "✕" : "⛶";
 });
 
 
 /* =========================================
-   19. RESPONSIVE MODE
+   24. RESPONSIVE MODE
 ========================================= */
 
 function handleScreenChange() {
 
-    if (isMobile.matches) {
+    modeButtons.forEach(button => {
 
-        document.body.classList.remove("mode-display");
+        button.classList.toggle(
+            "active",
+            button.dataset.mode === currentMode
+        );
+    });
 
-        currentMode = "mobile";
+    document.body.classList.toggle(
+        "mode-display",
+        currentMode === "display"
+    );
 
-        pressedKeys.clear();
+    console.log(
+        "Screen:",
+        isMobile.matches ? "MOBILE LAYOUT" : "DESKTOP LAYOUT"
+    );
 
-        stopRobot();
-
-    } else {
-
-        currentMode = "pc";
-
-        document.body.classList.remove("mode-display");
-
-        modeButtons.forEach(button => {
-
-            button.classList.toggle(
-                "active",
-                button.dataset.mode === "pc"
-            );
-        });
-    }
+    console.log("Control mode:", currentMode);
 }
 
 handleScreenChange();
@@ -912,7 +1085,7 @@ if (isMobile.addEventListener) {
 
 
 /* =========================================
-   20. INITIAL STATUS
+   25. INITIAL STATUS
 ========================================= */
 
 updateBrushStatus();
@@ -921,3 +1094,8 @@ updateRobotSpeed();
 
 console.log("DUCTBOT DASHBOARD INITIALIZED");
 console.log("PC: WASD | E: Brush | F: Light | SPACE: Stop");
+console.log("Mobile: Joystick");
+console.log("Backend: Local Python API");
+console.log("Front Camera: Python + OpenCV MJPEG");
+console.log("Rear Camera: Awaiting connection");
+console.log("Control support: PC + Mobile");
