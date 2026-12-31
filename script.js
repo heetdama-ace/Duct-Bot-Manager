@@ -3,7 +3,7 @@
    DUCTBOT - COMPLETE DASHBOARD JAVASCRIPT
    LOCAL PYTHON BACKEND CONNECTION
    PC + MOBILE CONTROL SUPPORT
-   PYTHON + OPENCV CAMERA INTEGRATION
+   PYTHON + OPENCV + ESP32 SENSOR INTEGRATION
 ========================================= */
 
 
@@ -41,6 +41,10 @@ const clearHistoryBtn = document.getElementById("clear-history");
 const distanceValue = document.getElementById("distance-value");
 const obstacleValue = document.getElementById("obstacle-value");
 
+const irValue = document.getElementById("ir-value");
+const sensorConnectionStatus =
+    document.getElementById("sensor-connection-status");
+
 
 /* =========================================
    2. ROBOT STATE
@@ -54,6 +58,7 @@ let lightOn = false;
 
 let emergencyActive = false;
 let obstacleDetected = false;
+let sensorOnline = false;
 
 let currentMode = "pc";
 
@@ -111,7 +116,8 @@ function addHistory(message, category = "SYSTEM") {
 
     if (!activityContent) return;
 
-    const emptyMessage = activityContent.querySelector(".empty-history");
+    const emptyMessage =
+        activityContent.querySelector(".empty-history");
 
     if (emptyMessage) {
         emptyMessage.remove();
@@ -486,7 +492,9 @@ function toggleBrush() {
     updateBrushStatus();
 
     addHistory(
-        brushOn ? "Cleaning brush turned ON" : "Cleaning brush turned OFF",
+        brushOn
+            ? "Cleaning brush turned ON"
+            : "Cleaning brush turned OFF",
         "CLEANING"
     );
 
@@ -744,45 +752,154 @@ if (mobileStopBtn) {
 
 
 /* =========================================
-   15. SENSOR SIMULATION
+   15. LIVE ESP32 SENSOR DATA
+   USB SERIAL -> PYTHON -> DASHBOARD
 ========================================= */
 
-function updateSensors() {
+async function updateSensors() {
 
-    const distance = Math.floor(Math.random() * 96) + 5;
+    try {
 
-    const detected = distance <= 20;
+        const response = await fetch("/api/sensors", {
+            cache: "no-store"
+        });
 
-    if (distanceValue) {
-        distanceValue.textContent = distance + " cm";
-    }
+        if (!response.ok) {
+            throw new Error(
+                "Sensor API error: " + response.status
+            );
+        }
 
-    if (obstacleValue) {
+        const data = await response.json();
 
-        obstacleValue.textContent =
-            detected ? "DETECTED" : "CLEAR";
-    }
+        sensorOnline = data.online === true;
 
-    if (detected !== obstacleDetected) {
+        // ----------------------------------
+        // ESP32 OFFLINE
+        // ----------------------------------
 
-        obstacleDetected = detected;
+        if (!sensorOnline) {
 
-        addHistory(
-            detected
-                ? "Obstacle detected nearby"
-                : "Obstacle area cleared",
-            "SENSORS"
-        );
+            if (distanceValue) {
+                distanceValue.textContent = "-- cm";
+            }
 
-        if (detected && currentMovement === "FORWARD") {
-            stopRobot();
+            if (obstacleValue) {
+                obstacleValue.textContent = "NO DATA";
+            }
+
+            if (irValue) {
+                irValue.textContent = "NO DATA";
+            }
+
+            if (sensorConnectionStatus) {
+                sensorConnectionStatus.textContent = "ESP32 OFFLINE";
+            }
+
+            // Do not generate simulated sensor readings.
+            obstacleDetected = false;
+
+            return;
+        }
+
+        // ----------------------------------
+        // READ ACTUAL ESP32 VALUES
+        // ----------------------------------
+
+        const distance = data.distance;
+        const irDetected = data.ir === true;
+        const detected = data.obstacle === true;
+
+        // ----------------------------------
+        // UPDATE DISTANCE
+        // ----------------------------------
+
+        if (distanceValue) {
+
+            distanceValue.textContent =
+                distance === null || distance === undefined
+                    ? "-- cm"
+                    : Number(distance).toFixed(1) + " cm";
+        }
+
+        // ----------------------------------
+        // UPDATE IR SENSOR
+        // ----------------------------------
+
+        if (irValue) {
+
+            irValue.textContent =
+                irDetected ? "DETECTED" : "CLEAR";
+        }
+
+        // ----------------------------------
+        // UPDATE OBSTACLE STATUS
+        // ----------------------------------
+
+        if (obstacleValue) {
+
+            obstacleValue.textContent =
+                detected ? "DETECTED" : "CLEAR";
+        }
+
+        // ----------------------------------
+        // UPDATE CONNECTION STATUS
+        // ----------------------------------
+
+        if (sensorConnectionStatus) {
+            sensorConnectionStatus.textContent = "ESP32 ONLINE";
+        }
+
+        // ----------------------------------
+        // OBSTACLE EVENT HANDLING
+        // ----------------------------------
+
+        if (detected !== obstacleDetected) {
+
+            obstacleDetected = detected;
+
+            addHistory(
+                detected
+                    ? "ESP32 sensor detected an obstacle"
+                    : "ESP32 obstacle warning cleared",
+                "SENSORS"
+            );
+
+            // Stop forward movement when an obstacle is detected.
+            if (detected && currentMovement === "FORWARD") {
+                stopRobot();
+            }
+        }
+
+    } catch (error) {
+
+        console.error("Sensor communication error:", error);
+
+        sensorOnline = false;
+
+        if (distanceValue) {
+            distanceValue.textContent = "-- cm";
+        }
+
+        if (obstacleValue) {
+            obstacleValue.textContent = "NO DATA";
+        }
+
+        if (irValue) {
+            irValue.textContent = "NO DATA";
+        }
+
+        if (sensorConnectionStatus) {
+            sensorConnectionStatus.textContent = "BACKEND OFFLINE";
         }
     }
 }
 
+// Initial sensor reading.
 updateSensors();
 
-setInterval(updateSensors, 2000);
+// Refresh actual ESP32 readings every 500 milliseconds.
+setInterval(updateSensors, 500);
 
 
 /* =========================================
@@ -814,7 +931,8 @@ function setCameraConnection(container, connected) {
 
     if (!container) return;
 
-    const placeholder = container.querySelector(".camera-placeholder");
+    const placeholder =
+        container.querySelector(".camera-placeholder");
 
     if (placeholder) {
 
@@ -835,12 +953,11 @@ function setCameraConnection(container, connected) {
    18. FRONT CAMERA - OPENCV MJPEG
 ========================================= */
 
-// The Python backend provides an MJPEG stream.
+// Python backend provides an MJPEG stream.
 // An IMG element is required instead of VIDEO.
 
 if (frontFeed) {
 
-    // Ensure the stream uses the local backend.
     frontFeed.src = "/video/front";
 
     frontFeed.addEventListener("load", () => {
@@ -992,8 +1109,10 @@ if (pipBtn) {
 
     pipBtn.addEventListener("click", async () => {
 
-        if (currentCameraMode === "front" ||
-            currentCameraMode === "split") {
+        if (
+            currentCameraMode === "front" ||
+            currentCameraMode === "split"
+        ) {
 
             alert(
                 "Native Picture-in-Picture is not available " +
@@ -1096,6 +1215,8 @@ console.log("DUCTBOT DASHBOARD INITIALIZED");
 console.log("PC: WASD | E: Brush | F: Light | SPACE: Stop");
 console.log("Mobile: Joystick");
 console.log("Backend: Local Python API");
+console.log("ESP32: USB Serial through Python");
+console.log("Sensor refresh: 500 ms");
 console.log("Front Camera: Python + OpenCV MJPEG");
 console.log("Rear Camera: Awaiting connection");
 console.log("Control support: PC + Mobile");
